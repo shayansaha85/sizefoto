@@ -1,3 +1,66 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Classic prodwok palette, light + dark (mirrors prodwok-app/src/index.css). HSL channels. */
+:root {
+  color-scheme: light;
+  --ink: 224 24% 12%;
+  --muted: 220 10% 42%;
+  --line: 220 16% 90%;
+  --surface: 220 20% 97%;
+  --card: 0 0% 100%;
+  --tint: 226 36% 95%;
+  --night: 224 22% 9%;
+  --brand: 232 76% 52%;
+  --brand-hover: 232 76% 45%;
+  --brand-soft: 232 76% 96%;
+  --ok: 155 75% 24%;
+  --ok-soft: 152 76% 95%;
+  --warn: 26 80% 31%;
+  --warn-soft: 48 100% 95%;
+  --bad: 0 70% 38%;
+  --bad-soft: 0 86% 97%;
+  --dot: 224 24% 12% / 0.09;
+}
+
+.dark {
+  color-scheme: dark;
+  --ink: 220 20% 96%;
+  --muted: 220 12% 65%;
+  --line: 224 16% 21%;
+  --surface: 224 22% 9%;
+  --card: 224 20% 13%;
+  --tint: 226 24% 20%;
+  --night: 224 20% 13%;
+  --brand: 228 81% 59%;
+  --brand-hover: 228 81% 66%;
+  --brand-soft: 230 40% 20%;
+  --ok: 152 60% 62%;
+  --ok-soft: 155 45% 14%;
+  --warn: 43 96% 64%;
+  --warn-soft: 38 55% 14%;
+  --bad: 0 90% 72%;
+  --bad-soft: 0 45% 16%;
+  --dot: 220 20% 96% / 0.06;
+}
+
+body {
+  @apply bg-surface text-ink font-sans antialiased transition-colors duration-300;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  @apply bg-brand/20;
+}
+
+/* Faint dot grid behind the hero, fading out downward */
+.dot-grid {
+  background-image: radial-gradient(hsl(var(--dot)) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+/* Hide the blinking text caret on non-editable content (it appears with caret browsing, F7). */
+body { caret-color: transparent; }
+input, textarea, select, [contenteditable]:not([contenteditable="false"]) { caret-color: auto; }

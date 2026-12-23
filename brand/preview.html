@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SizeFoto logo</title>
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;background:#F4F4F5;color:#111;padding:48px;display:grid;gap:24px;grid-template-columns:repeat(6,1fr);max-width:1400px}
+  .tile{background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:18px}
+  .dark{background:#111;color:#fff}
+  .cap{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6B6B70}
+  .dark .cap{color:#A1A1A8}
+  .center{display:grid;place-items:center;flex:1;min-height:150px}
+  .s6{grid-column:span 6}.s3{grid-column:span 3}.s2{grid-column:span 2}
+  .row{display:flex;align-items:flex-end;gap:28px}
+  .tab{display:flex;align-items:center;gap:8px;background:#E9E9EC;border-radius:10px 10px 0 0;padding:9px 14px;width:240px;font-size:13px}
+</style></head><body>
+<div class="tile s6" style="padding:72px"><div class="cap">Primary lockup</div><div class="center"><img src="sizefoto-lockup.svg" height="120"></div></div>
+<div class="tile s2"><div class="cap">Mark</div><div class="center"><img src="sizefoto-mark.svg" width="160"></div></div>
+<div class="tile s2"><div class="cap">Wordmark · Outfit Medium</div><div class="center"><img src="sizefoto-wordmark.svg" width="260"></div></div>
+<div class="tile s2"><div class="cap">Small sizes</div><div class="center"><div class="row">
+  <img src="sizefoto-mark.svg" width="64"><img src="sizefoto-mark.svg" width="32"><img src="sizefoto-mark.svg" width="20"><img src="sizefoto-mark.svg" width="16">
+</div></div></div>
+<div class="tile s3 dark"><div class="cap">On black</div><div class="center"><img src="sizefoto-lockup-white.svg" height="64"></div></div>
+<div class="tile s3"><div class="cap">Endorsed by prodwok</div><div class="center"><div>
+  <img src="sizefoto-lockup.svg" height="44"><br>
+  <span style="display:inline-flex;gap:6px;align-items:center;margin-top:12px;font-size:13px;color:#6B6B70">by <img src="../src/images/prodwok-mark.png" width="14"><img src="../src/images/prodwok-wordmark.png" height="11"></span>
+</div></div></div>
+<div class="tile s3"><div class="cap">Browser tab</div><div class="tab"><img src="sizefoto-mark.svg" width="16">SizeFoto · Any photo, exact KB</div></div>
+<div class="tile s3"><div class="cap">Next to prodwok</div><div class="center"><div class="row" style="align-items:center;gap:40px">
+  <img src="../src/images/prodwok-mark.png" height="56"><img src="sizefoto-mark.svg" height="56">
+</div></div></div>
+</body></html>
