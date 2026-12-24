@@ -20,6 +20,7 @@ import {
 import sizefotoLogo from "../brand/sizefoto-lockup.svg";
 import sizefotoLogoWhite from "../brand/sizefoto-lockup-white.svg";import prodwokMark from "./images/prodwok-mark.png";
 import prodwokWordmark from "./images/prodwok-wordmark.png";
+import { ACCEPT, canConvert, toPng } from "./decode";
 import { fitToRange } from "./fit";
 import { zip } from "./zip";
 
@@ -147,7 +148,7 @@ export default function App() {
   const addFiles = useCallback(
     (files: FileList | File[] | null | undefined) => {
       const all = Array.from(files ?? []);
-      const images = all.filter((f) => f.type.startsWith("image/"));
+      const images = all.filter((f) => f.type.startsWith("image/") || canConvert(f));
       const skipped = all.length - images.length;
       if (images.length === 0) {
         if (skipped) say(skipped === 1 ? "That file isn't an image." : `Those ${skipped} files aren't images.`);
@@ -160,10 +161,19 @@ export default function App() {
       setItems((list) => [...list, ...fresh]);
       say(`Added ${images.length} photo${images.length > 1 ? "s" : ""}${skipped ? ` · skipped ${skipped} non-image` : ""}`);
       for (const item of fresh) {
-        loadImage(item.url).then(
-          (img) => patch(item.id, { img, status: "queued" }),
-          () => patch(item.id, { status: "error", error: "Can't open this photo here (HEIC often fails). Save it as JPG or PNG." }),
-        );
+        loadImage(item.url)
+          .then((img) => ({ img, url: item.url }))
+          .catch(async () => {
+            // The browser can't decode it (HEIC, TIFF, RAW...): convert on-device, then preview that.
+            if (!canConvert(item.file)) throw new Error("decode");
+            const url = URL.createObjectURL(await toPng(item.file, MAX_PIXELS));
+            URL.revokeObjectURL(item.url);
+            return { img: await loadImage(url), url };
+          })
+          .then(
+            ({ img, url }) => patch(item.id, { img, url, status: "queued" }),
+            () => patch(item.id, { status: "error", error: "Can't open this file. Try saving it as JPG or PNG." }),
+          );
       }
     },
     [say],
@@ -263,7 +273,7 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen flex flex-col">
-      <input ref={pickerRef} type="file" accept="image/*" multiple className="sr-only" tabIndex={-1}
+      <input ref={pickerRef} type="file" accept={ACCEPT} multiple className="sr-only" tabIndex={-1}
         onChange={(e) => { addFiles(e.target.files); e.target.value = ""; }} />
 
       {/* Header */}
